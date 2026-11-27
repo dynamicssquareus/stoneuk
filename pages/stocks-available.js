@@ -453,7 +453,7 @@ const Test = ({ products }) => {
 export async function getServerSideProps() {
   try {
     const res = await fetch(
-      "https://discover-pricecalculator.onrender.com/api/v1/inventories"
+      "https://discover-pricecalculator.onrender.com/api/v2/inventories"
     );
 
     const data = await res.json();

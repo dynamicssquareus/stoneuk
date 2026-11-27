@@ -1,7 +1,7 @@
 export default async function handler(req, res) {
   try {
     const response = await fetch(
-      "https://discover-pricecalculator.onrender.com/api/v1/inventories"
+      "https://discover-pricecalculator.onrender.com/api/v2/inventories"
     );
 
     if (!response.ok) {

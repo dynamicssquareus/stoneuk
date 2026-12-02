@@ -424,6 +424,62 @@
       "source": "/variety-of-granites/",
       "destination": "/granite/",
       "statusCode": 301
-    }
+    },
+    {
+      "source": "/blog/difference-between-a-gravestone-a-headstone-and-tombstone/", 
+      "destination": "/blog/difference-between-a-gravestone-a-headstone-and-a-tombstone/",
+      "statusCode": 301
+  },
+  {
+    "source": "/blog/average-cost-of-aheadstone/",
+    "destination": "/blog/average-cost-of-a-headstone/",
+    "statusCode": 301
+  },
+  {
+    "source": "/blog/the-signifference-of-the-angel-headstone/",
+    "destination": "/blog/average-cost-of-a-headstone/",
+    "statusCode": 301
+  },
+
+  {
+    "source": "/blog/average-co-st-of-a-headstone/",
+    "destination": "/blog/average-cost-of-a-headstone/",
+    "statusCode": 301
+  },
+
+  {
+    "source": "/blog/average-cost-of-a-the-uk-2026-price-guide/",
+    "destination": "/blog/average-cost-of-a-headstone/",
+    "statusCode": 301
+  },
+  {
+    "source": "/blog/average-cost-of-a-the-uk-2026-price-guide/",
+    "destination": "/blog/average-cost-of-a-headstone/",
+    "statusCode": 301
+  },
+
+  {
+    "source": "/blog/marble-vs-granite-memorials/",
+    "destination": "/blog/marble-vs-granite-headstone/",
+    "statusCode": 301
+  },
+  {
+    "source": "/product/red-granite-open-book-headstone/",
+    "destination": "/product/red-granite-book-memorial-with-side-flower-vase/",
+    "statusCode": 301
+  },
+
+  {
+    "source": "/product/black-granite-open-book-headstone/",
+    "destination": "/black-granite-book-headstone/",
+    "statusCode": 301
+  },
+
+  {
+    "source": "/product/standing-book-headstone/",
+    "destination": "/product/closed-book-with-spine-headstone-memorial/",
+    "statusCode": 301
+  }
+
   ]
 }

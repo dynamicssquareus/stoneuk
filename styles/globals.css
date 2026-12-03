@@ -172,6 +172,7 @@ a {
   text-decoration: none;
   font-family: var(--font-sec) !important;
   transition: all 0.5s ease-in-out !important;
+  font-weight: 600;
 }
 
 a:hover {

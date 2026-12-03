@@ -122,11 +122,12 @@ const Nav = () => {
             <ul>
               <li><a href="/memorials/angel-headstone/">Angel Headstone</a></li>
               <li><a href="/memorials/headstones/">Headstones</a></li>
-              <li><a href="/memorials/kerb-sets/">Kerb Sets</a></li>
+              <li><a href="/memorials/kerb-sets/">Full Kerb Memorial</a></li>
               <li><a href="/memorials/benches/">Memorial Benches</a></li>
               <li><a href="/memorials/childrens-headstones/">Children Headstones</a></li>
               <li><a href="/memorials/heart-headstones/">Heart Headstones</a></li>
-              <li><a style={{ color: '#a44400', fontWeight: 'bold' }} href="/memorials">View All</a></li>
+              <li><a href="/memorials/columbarium/">Columbarium</a></li>
+              <li><a style={{ color: '#a44400', fontWeight: 'bold' }} href="/memorials/">View All</a></li>
             </ul>
           </li>
             

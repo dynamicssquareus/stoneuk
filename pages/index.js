@@ -89,7 +89,7 @@ export default function Home({ latestBlogs = [] }) {
           <div className='row align-items-center justify-content-center'>
             <div className='col-lg-12 text-center'>
               <div className='quote-us-content'>
-                <p>We proudly serve dealers and wholesalers across the UK, offering memorial headstones in bulk quantities that are carefully designed and produced in our industries to meet the highest quality standards for the customers.</p>
+                <p>We proudly serve funeral homes, dealers and wholesalers across the UK, offering bulk <a href="/memorials/headstones/"> granite headstones</a> that are carefully designed and produced in our factories to meet the highest quality standards.</p>
 
               </div>
             </div>
@@ -103,10 +103,10 @@ export default function Home({ latestBlogs = [] }) {
             <div className='col-lg-6'>
               <div className='about-us-content'>
                 <h2>About Stone Discover UK</h2>
-                <p>Stone Discover UK is a trusted name in the memorial industry, dedicated to supplying <a href="/memorials/">memorial stones</a> all over the United Kingdom. Whether you are looking for an Ogee, kerb set, heart-shaped, or angel memorial, we have a wide range of designs to suit all kinds of requirements — from single trade orders to high-volume bulk supply.</p>
+                <p>Stone Discover UK is a trusted name in the memorial industry, dedicated to supplying <a href="/memorials/">memorial stones</a> all over the United Kingdom. Whether you are looking for an <a href="/product/black-granite-ogee-headstone/">Ogee headstone</a>, <a href="/memorials/kerb-sets/">full kerb memorial</a>, heart-shaped, or <a href ="/memorials/angel-headstone/">angel memorial</a>, we have a wide range of designs to suit all kinds of requirements — from single trade orders to high-volume bulk supply.</p>
 
                 <p>We are the UK trade arm of Stone Discover, our parent manufacturing company based in India, which gives us direct control over production quality, lead times and pricing rather than relying on third-party manufacturers. Our skilled craftsmen, many with 40+ years' experience in granite masonry, source raw granite from trusted quarries and cut, engrave and finish each memorial using a combination of traditional hand-finishing and modern precision machinery. Every piece is thoughtfully designed and crafted with care, reflecting the memory of the person it honours.</p>
-                <p>Beyond standard catalogue designs, we produce fully custom memorials, adding flower vases, graveside ornaments, bespoke engraving and non-standard dimensions to meet local market or cemetery authority requirements.
+                <p>Beyond standard catalogue designs, we produce <a href="/memorials/bespoke/">fully custom memorials</a>, adding flower vases, graveside ornaments, bespoke engraving and non-standard dimensions to meet local market or cemetery authority requirements.
                 </p>
                 <p>With warehouses in Liverpool, London and Southampton, we hold stock of our most popular catalogue designs for fast dispatch, while bespoke and made-to-order pieces are manufactured to your specification and shipped directly. We ensure safe packaging and prompt, trackable delivery on every order. Trade customers are welcome to visit our showrooms for guidance on granite colours, finishes and design options before committing to an order.</p>
                 <a href='/about-us/' className='btn btn-four m-t-30' >Read More<span className="sr-only">about Stone Discover</span></a>
@@ -135,14 +135,14 @@ export default function Home({ latestBlogs = [] }) {
           <div className='row'>
             <div className='col-lg-3 d-flex'>
               <div className='card-01'>
-                <Image src='/img/icons/add-location-alt.png' alt='Our Location' className='img-fluid' width={48} height={49} />
+                <Image src='/img/icons/add-location-alt.png' alt='Fast Dispatch' className='img-fluid' width={48} height={49} />
                 <h3>UK Warehousing & Fast Dispatch</h3>
-                <p>Stock held across Liverpool, London and Southampton, with most in-stock orders dispatched within 4–5 working days.</p>
+                <p>Stock held across <a href='/location/liverpool/'>Liverpool</a>, <a href='/location/london/'>London</a> and <a href='/location/southampton/'>Southampton</a>, with most in-stock orders dispatched within 3–5 working days.</p>
               </div>
             </div>
             <div className='col-lg-3 d-flex'>
               <div className='card-01'>
-                <Image src='/img/icons/handyman.png' alt='Premium Granite Range ' className='img-fluid' width={48} height={49} />
+                <Image src='/img/icons/handyman.png' alt='Craftsmanship' className='img-fluid' width={48} height={49} />
 
                 <h3>Manufacturing & Craftsmanship </h3>
                 <p>Hand-finished in India by experienced masons using premium granite, with quality controlled by our parent company, Stone Discover.</p>
@@ -150,7 +150,7 @@ export default function Home({ latestBlogs = [] }) {
             </div>
             <div className='col-lg-3 d-flex'>
               <div className='card-01'>
-                 <Image src='/img/icons/palette.png' alt='quick_phrases' className='img-fluid' width={48} height={49} />
+                 <Image src='/img/icons/palette.png' alt='Granite Range' className='img-fluid' width={48} height={49} />
                
                 <h3>Premium Granite Range </h3>
                 <p>A carefully selected range of premium granite colours and finishes, with additional imported options available for bespoke work.</p>
@@ -160,7 +160,7 @@ export default function Home({ latestBlogs = [] }) {
               <div className='card-01'>
                 <Image src='/img/icons/draw.png' alt='Bespoke Design Capability' className='img-fluid' width={48} height={49} />
                 <h3>Bespoke Design Capability</h3>
-                <p>Custom shapes, sizes, finishes, lettering and detailing available across our product range to meet your specifications.</p>
+                <p>Custom shapes, sizes, finishes, lettering and detailing available across our product range to meet your specifications.See Our <a href='/memorials/bespoke/'>Bespoke Headstones</a>.</p>
               </div>
             </div>
             <div className='col-lg-3 d-flex'>
@@ -179,14 +179,14 @@ export default function Home({ latestBlogs = [] }) {
             </div>
             <div className='col-lg-3 d-flex'>
               <div className='card-01'>
-                <Image src='/img/icons/ic-04.png' alt='Dedicated Trade Support ' className='img-fluid' width={48} height={49} />
+                <Image src='/img/icons/ic-04.png' alt='Trade Support ' className='img-fluid' width={48} height={49} />
                 <h3>Dedicated Trade Support </h3>
                 <p>Our team supports order queries, custom specifications and account management, keeping your orders on track.</p>
               </div>
             </div>
             <div className='col-lg-3 d-flex'>
               <div className='card-01'>
-                <Image src='/img/icons/ic-01.png' alt='Sample & Catalogue' className='img-fluid' width={48} height={49} />
+                <Image src='/img/icons/ic-01.png' alt='Sample' className='img-fluid' width={48} height={49} />
                 <h3>Sample & Catalogue</h3>
                 <p>Trade buyers can request physical samples or our full product catalogue before committing to bulk orders : <a href="/catalog-download/">Download Our Catalogue</a>.</p>
               </div>
@@ -200,9 +200,9 @@ export default function Home({ latestBlogs = [] }) {
           <div className='row justify-content-center'>
             <div className='col-lg-10 text-center'>
               <div className='heading-center p-b-40'>
-                <h2 className='m-b-20'>Browse Memorials by <span> : Browse by Design, Size & Colour
+                <h2 className='m-b-20'>Browse Memorial Stones by <span> Design, Size & Colour
                 </span></h2>
-                <p>Our memorial collection covers every category UK trade buyers need, from classic Ogee and book headstones to heart-shaped and angel memorials, children's headstones, kerb sets, benches, columbaria, plaques and vases. Each piece is available in a range of granite colours and finishes, with custom sizing, lettering and engraving available on request.
+                <p>Our memorial collection covers every category UK trade buyers need, from classic Ogee and book headstones to <a href="/memorials/heart-headstones/">heart-shaped</a> and angel memorials, <a href="/memorials/childrens-headstones/">children's headstones</a>,kerb sets, <a href="/memorials/benches/">benches</a>, <a href="/memorials/columbarium/">columbaria</a>, <a href="/memorials/plaques/">plaques</a> and <a href="/memorials/vases/">vases</a>. Each piece is available in a range of granite colours and finishes, with custom sizing, lettering and engraving available on request.
                   Funeral homes and cemetery managers typically order benches, plaques and columbaria for memorial gardens, while monumental masons and stone retailers order headstones, kerb sets and bespoke designs for individual plots. Every product is manufactured to UK memorial trade standards, with samples available before bulk ordering. Contact us directly for competitive quotes and tailored solutions.
                 </p>
 
@@ -214,26 +214,26 @@ export default function Home({ latestBlogs = [] }) {
               <div className='card-02'>
                <div className='card-02-item'>
                   <a href="/memorials/headstones/">
-                    <Image src='/img/webpages/memorial-headstones-01.png' alt='Balck Granite Headstones' className='img-fluid' width={435} height={435} />
+                    <Image src='/img/webpages/memorial-headstones-01.png' alt='Upright Headstones' className='img-fluid' width={435} height={435} />
                     <h3>Headstones</h3>
                   </a>
                 </div>
                 <div className='card-02-item'>
                   <a href="/memorials/heart-headstones/">
-                    <Image src='/img/webpages/heart-headstone-01.png' alt='Balck Granite Heart Headstone' className='img-fluid' width={435} height={435} />
+                    <Image src='/img/webpages/heart-headstone-01.png' alt='Heart Headstone' className='img-fluid' width={435} height={435} />
                     <h3>Heart Headstone</h3>
                   </a>
                 </div>
                  <div className='card-02-item'>
                   <a href="/memorials/book-headstones/">
-                    <Image src='/img/webpages/book-headstone-01.png' alt='Balck Granite Book Headstone' className='img-fluid'  width={435} height={435} />
+                    <Image src='/img/webpages/book-headstone-01.png' alt='Book Headstone' className='img-fluid'  width={435} height={435} />
                     <h3>Book Headstone</h3>
                   </a>
                 </div>
                 
                 <div className='card-02-item'>
                   <a href="/memorials/angel-headstone/">
-                    <Image src='/img/webpages/angel-grave-01.png' alt='Balck Granite Angel Headstone' className='img-fluid'  width={435} height={435} />
+                    <Image src='/img/webpages/angel-grave-01.png' alt='Angel Headstone' className='img-fluid'  width={435} height={435} />
                     <h3>Angel Headstone</h3>
                   </a>
                 </div>
@@ -251,8 +251,8 @@ export default function Home({ latestBlogs = [] }) {
                 </div> */}
                 <div className='card-02-item'>
                   <a href="/memorials/kerb-sets/">
-                    <Image src='/img/webpages/memorial-kerb-set-01.png' alt='Kerb Sets' className='img-fluid'  width={435} height={435} />
-                    <h3>Kerb Sets</h3>
+                    <Image src='/img/webpages/memorial-kerb-set-01.png' alt='Full Kerb Memorial' className='img-fluid'  width={435} height={435} />
+                    <h3>Full Kerb Memorial</h3>
                   </a>
                 </div>
                 {/* <div className='card-02-item'>
@@ -269,7 +269,7 @@ export default function Home({ latestBlogs = [] }) {
                 </div>
                 <div className='card-02-item'>
                   <a href="/memorials/vases/">
-                    <Image src='/img/webpages/memorial-vases-01.png' alt='Balck Granite Vases' className='img-fluid'  width={435} height={435} />
+                    <Image src='/img/webpages/memorial-vases-01.png' alt='Memorial Vases' className='img-fluid'  width={435} height={435} />
                     <h3>Vases</h3>
                   </a>
                 </div>
@@ -280,7 +280,7 @@ export default function Home({ latestBlogs = [] }) {
             <div className='col-lg-12'>
               <div className="hero-banner-btn" style={{paddingTop:'40px'}}>
                     <ModelBox className="btn-three" headerText="Scale Your Store!" buttonText="Get Quote Now" />
-                    <a href="/memorials/" className="btn btn-four hero-btn">View All<span className="sr-only">View All</span></a>
+                    <a href="/memorials/" className="btn btn-four hero-btn">View All Memorial Stones<span className="sr-only">View All Memorial Stones</span></a>
                   </div>
             </div>
           </div>
@@ -297,8 +297,8 @@ export default function Home({ latestBlogs = [] }) {
                 <h2 className='m-b-30'> Granite Colours & <span>Sourcing</span></h2>
                 <p><b>A Wide Range of Premium Granite, Sourced and Finished for Durability</b></p>
                 <p>We offer a variety of premium granite colours for wholesale memorial orders, including Absolute Indian Black, Bahama Blue, Indian Aurora, Indian Impala, Imperial Red and Light Grey Granite, alongside imported varieties such as Black Pearl, Olive Green and South African Impala for bespoke designs. Each colour is sourced from trusted quarries and selected for its density, polish quality and long-term weather resistance, important factors for memorials that need to remain legible and structurally sound for decades outdoors.
-Granite is cut and polished in-house, allowing us to match colours across multi-piece orders (such as headstone-and-kerb-set combinations) and to offer the same design in multiple colourways depending on stock availability and customer preference. Full details on each granite type, including finish options, are available on our variety of granites
-</p>
+                Granite is cut and polished in-house, allowing us to match colours across multi-piece orders (such as headstone-and-kerb-set combinations) and to offer the same design in multiple colourways depending on stock availability and customer preference. Full details on each granite type, including finish options,are available on our <a href="/granite/">variety of granites</a> page. and you can see finished memorials in our <a href="/photo-gallery/">photo gallery</a>. 
+              </p>
               </div>
             </div>
           </div>
@@ -306,7 +306,7 @@ Granite is cut and polished in-house, allowing us to match colours across multi-
                       <div className='col-lg-2 col-md-4 sliding-col'>
                         <div className='card-04'>
                           <div className='card-04-item text-center'>
-                            <a href="/variety-of-granites/">
+                            <a href="/product/absolute-black/">
                               <Image src='/img/webpages/absolute-black.png' alt='Absolute Black' width={210} height={210} className='img-fluid' />
                               <h4>Absolute Black</h4>
                             </a>
@@ -316,7 +316,7 @@ Granite is cut and polished in-house, allowing us to match colours across multi-
                       <div className='col-lg-2 col-md-4 sliding-col'>
                         <div className='card-04'>
                           <div className='card-04-item text-center'>
-                            <a href="/variety-of-granites/">
+                            <a href="/product/bahama-blue/">
                               <Image src='/img/webpages/pic-14.jpg' alt='Bahama Blue' width={210} height={210} className='img-fluid' />
                               <h4>Bahama Blue</h4>
                             </a>
@@ -326,7 +326,7 @@ Granite is cut and polished in-house, allowing us to match colours across multi-
                       <div className='col-lg-2 col-md-4 sliding-col'>
                         <div className='card-04'>
                           <div className='card-04-item text-center'>
-                            <a href="/variety-of-granites/">
+                            <a href="/product/indian-aurora/">
                               <Image src='/img/webpages/pic-15.jpg' alt='Indian Aurora' width={210} height={210} className='img-fluid' />
                               <h4>Indian Aurora</h4>
                             </a>
@@ -336,7 +336,7 @@ Granite is cut and polished in-house, allowing us to match colours across multi-
                       <div className='col-lg-2 col-md-4 sliding-col'>
                         <div className='card-04'>
                           <div className='card-04-item text-center'>
-                            <a href="/variety-of-granites/">
+                            <a href="/product/imperial-red/">
                               <Image src='/img/webpages/pic-16.jpg' alt='Imperial Red' width={210} height={210} className='img-fluid' />
                               <h4>Imperial Red</h4>
                             </a>
@@ -346,7 +346,7 @@ Granite is cut and polished in-house, allowing us to match colours across multi-
                       <div className='col-lg-2 col-md-4 sliding-col'>
                         <div className='card-04'>
                           <div className='card-04-item text-center'>
-                            <a href="/variety-of-granites/">
+                            <a href="/product/jurpana/">
                               <Image src='/img/webpages/pic-17.jpg' alt='Jurpana' width={210} height={210} className='img-fluid' />
                               <h4>Jurpana</h4>
                             </a>
@@ -356,7 +356,7 @@ Granite is cut and polished in-house, allowing us to match colours across multi-
                       <div className='col-lg-2  col-md-4 sliding-col'>
                         <div className='card-04'>
                           <div className='card-04-item text-center'>
-                            <a href="/variety-of-granites/">
+                            <a href="/product/kuppam-green/">
                               <Image src='/img/webpages/kuppam-green.png' alt='Kuppam Green' width={210} height={210} className='img-fluid' />
                               <h4>Kuppam Green</h4>
                             </a>
@@ -390,15 +390,15 @@ Granite is cut and polished in-house, allowing us to match colours across multi-
                 <ul>
                   <li className='m-b-20'>
                     <h3 className='m-b-20'>Monumental masons</h3>
-                    <p>We supply monumental masons with granite headstones, kerb sets, grave markers and bespoke memorials for individual client requirements. Choose from our catalogue range or work with our team on custom shapes, sizes, granite colours, finishes, lettering and detailing to meet specific cemetery requirements.</p>
+                    <p>We supply monumental masons with <a href="/memorials/headstones/">granite headstones</a>, kerb sets, <a href="/memorials/grave-markers/">grave markers</a> and bespoke memorials for individual client requirements. Choose from our catalogue range or work with our team on custom shapes, sizes, granite colours, finishes, lettering and detailing to meet specific cemetery requirements.</p>
                   </li>
                   <li className='m-b-20'>
                     <h3 className='m-b-20'>Funeral homes</h3>
-                    <p>Funeral homes can source a wide range of memorial benches, plaques, columbaria, urns, vases and headstones for memorial gardens, cemeteries and cremation facilities. Our trade supply model helps funeral businesses access reliable memorial products while offering families a broader choice of designs and finishes.</p>
+                    <p>Funeral homes can source a wide range of memorial benches, plaques, <a href="/memorials/columbarium/">columbarium</a>, urns, vases and headstones for memorial gardens, cemeteries and cremation facilities. Our trade supply model helps funeral businesses access reliable memorial products while offering families a broader choice of designs and finishes.</p>
                   </li>
                   <li>
                     <h3 className='m-b-20'>Stone retailers and importers</h3>
-                    <p>We support stone retailers, importers and memorial dealers with catalogue memorials and bespoke products for onward retail. Our range covers popular granite colours, headstone styles, kerb sets and memorial accessories, with UK warehouse distribution helping trade customers maintain stock and fulfil orders efficiently.</p></li>
+                    <p>We support stone retailers, importers and memorial dealers with catalogue and bespoke products for onward retail. Our range covers popular granite colours, headstone styles, kerb sets and memorial accessories, with UK warehouse distribution helping trade customers maintain stock and fulfil orders efficiently.See our <a href="/trade-buyer-toolkit/">Trade Buyer Toolkit</a>.</p></li>
                 </ul>
               </div>
             </div>
@@ -584,6 +584,9 @@ Granite is cut and polished in-house, allowing us to match colours across multi-
             </div>
           </div>
         </div>
+         <div className='col-lg-12 text-center'>
+              <a href="/memorials/headstones/" className="btn btn-four m-t-30 btn btn-four hero-btn">View all Headstones<span className="sr-only">View all Headstones</span></a>
+            </div>
       </section>
 
 

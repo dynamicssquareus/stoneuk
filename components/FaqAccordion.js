@@ -53,11 +53,11 @@ useEffect(() => {
     },
     {
       title: "What is the lead time for wholesale memorial stone orders?",
-      description: "Production lead times vary by order size and customisation level. Standard stock designs typically ship within 6–8 weeks. Custom and bespoke memorials require 8–10 weeks depending on complexity. We provide confirmed lead times at the time of order.",
+      description: "Production lead times vary by order size and customisation level. Standard stock designs typically ship within 6–8 weeks. Custom and bespoke memorials require 8–10 weeks depending on complexity. We provide confirmed lead times at the time of order.Read our guide to <a href='/blog/headstone-lead-times-uk-trade-buyers/'>headstone lead times for UK trade buyers</a>.",
     },
     {
       title: "Do you supply NAMM-compliant headstones?",
-      description: "Yes, our memorial stones are manufactured to meet UK memorial trade standards. We work with buyers to ensure products conform to cemetery authority requirements, including size, weight, and fixing specifications.",
+      description: "Yes, our memorial stones are manufactured to meet UK memorial trade standards. We work with buyers to ensure products conform to cemetery authority requirements, including size, weight, and fixing specifications.See <a href='/blog/uk-headstones-and-memorial-regulations-standards/'>UK headstone and memorial regulations</a>.",
     },
     {
       title: "Can I order samples before committing to bulk?",

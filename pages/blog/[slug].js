@@ -155,10 +155,20 @@ const BlogPost = ({ post, relatedPosts, relatedHeading, categories, error }) => 
                   <div className='combo-sect'>
                     <div className="d-flex blog-author">
                       <span>
-                        By <Link href={`/blog/author/${post.author?.slug || post.author?._id || ''}`}>{post.author?.name || 'Unknown'}</Link>
-                      </span>
+                        Written by : <Link href={`/blog/author/${post.author?.slug || post.author?._id || ''}`}>{post.author?.name || 'Unknown'}</Link><br></br>
+                        Reviewed by : <Link href={`/blog/author/${post.reviewer?.slug || post.reviewer?._id || ''}`}>{post.reviewer?.name || 'Stone Discover Team'}</Link>
+                      </span> 
+                      <span></span>
                       <span className="mx-2">|</span>
-                      <span>{formatDate(post.createdAt)}</span>
+                       <span>
+                          <strong>Published:</strong> {formatDate(post.createdAt)}
+                         <br />
+                         <strong>Last Updated:</strong> {post.updatedAt && ` ${formatDate(post.updatedAt)}`}
+                        </span>
+                        <span className="mx-2">|</span>
+                        <span>
+                          <strong>{post.readtimes || ' '} min read</strong>
+                        </span>
                     </div>
                     <div className="mb-3 post-sharing">
                       <span>Share:</span>

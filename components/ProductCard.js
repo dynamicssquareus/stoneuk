@@ -24,6 +24,7 @@ export default function ProductCard({ product, onBook }) {
 
         return Number.isFinite(price) && price > 0;
     });
+    
     const isSoldOut =
         product?.soldOut ||
         product?.status?.toLowerCase() === "sold-out" ||

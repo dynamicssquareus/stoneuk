@@ -11,6 +11,14 @@ export default function ProductCard({ product, onBook }) {
         : product.image
             ? [product.image]
             : [];
+    const rawZoomImages = Array.isArray(product.zoomImages)
+        ? product.zoomImages.filter((image) => typeof image === "string" && image.trim())
+        : [];
+    const galleryImages = rawZoomImages.length > 0
+        ? rawZoomImages
+        : typeof product.zoomImage === "string" && product.zoomImage.trim()
+            ? [product.zoomImage.trim()]
+            : productImages;
     const pricedOptions = options.filter((opt) => {
         const price = Number(opt.price || opt.pricePerSet);
 
@@ -20,78 +28,200 @@ export default function ProductCard({ product, onBook }) {
         product?.soldOut ||
         product?.status?.toLowerCase() === "sold-out" ||
         pricedOptions.length === 0;
+    const MIN_ZOOM = 1;
+    const MAX_ZOOM = 4;
     const [selected, setSelected] = useState(pricedOptions[0] || null);
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
     const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-    const swipeStartX = useRef(null);
-    const touchStartX = useRef(null);
-    const didSwipe = useRef(false);
+    const [zoomScale, setZoomScale] = useState(MIN_ZOOM);
+    const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
+    const [isDraggingPan, setIsDraggingPan] = useState(false);
+    const lightboxContentRef = useRef(null);
+    const dragStartRef = useRef(null);
+    const didDragRef = useRef(false);
+    const zoomScaleRef = useRef(MIN_ZOOM);
+
+    const clampPan = (x, y, scale) => {
+        if (scale <= MIN_ZOOM) return { x: 0, y: 0 };
+        const container = lightboxContentRef.current;
+        const maxX = container ? (container.clientWidth * (scale - 1)) / 2 : 350 * (scale - 1);
+        const maxY = container ? (container.clientHeight * (scale - 1)) / 2 : 350 * (scale - 1);
+        return {
+            x: Math.min(maxX, Math.max(-maxX, x)),
+            y: Math.min(maxY, Math.max(-maxY, y)),
+        };
+    };
+
+    const resetZoom = () => {
+        zoomScaleRef.current = MIN_ZOOM;
+        setZoomScale(MIN_ZOOM);
+        setPanOffset({ x: 0, y: 0 });
+        setIsDraggingPan(false);
+        dragStartRef.current = null;
+    };
+
+    const setZoom = (nextValue) => {
+        const clamped = Math.min(
+            MAX_ZOOM,
+            Math.max(MIN_ZOOM, Number(nextValue.toFixed(2))),
+        );
+        zoomScaleRef.current = clamped;
+        setZoomScale(clamped);
+        if (clamped <= MIN_ZOOM) {
+            setPanOffset({ x: 0, y: 0 });
+        } else {
+            setPanOffset((prev) => clampPan(prev.x, prev.y, clamped));
+        }
+    };
+
+    const applyZoomDelta = (delta) => {
+        setZoom(zoomScaleRef.current + delta);
+    };
 
     const changeImage = (direction) => {
+        if (galleryImages.length <= 1) return;
+        resetZoom();
         setSelectedImageIndex((currentIndex) =>
-            (currentIndex + direction + productImages.length) % productImages.length,
+            (currentIndex + direction + galleryImages.length) % galleryImages.length,
         );
     };
 
-    const handleImagePointerDown = (event) => {
-        if (event.pointerType !== "mouse" || event.button !== 0) return;
-        didSwipe.current = false;
-        swipeStartX.current = event.clientX;
+    const selectGalleryImage = (index) => {
+        resetZoom();
+        setSelectedImageIndex(index);
     };
 
-    const handleImagePointerUp = (event) => {
-        if (event.pointerType !== "mouse" || swipeStartX.current === null) return;
-
-        const swipeDistance = event.clientX - swipeStartX.current;
-        swipeStartX.current = null;
-
-        if (Math.abs(swipeDistance) >= 40) {
-            didSwipe.current = true;
-            changeImage(swipeDistance < 0 ? 1 : -1);
+    const handleLightboxPointerDown = (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        didDragRef.current = false;
+        dragStartRef.current = {
+            x: event.clientX,
+            y: event.clientY,
+            panX: panOffset.x,
+            panY: panOffset.y,
+        };
+        if (zoomScale > MIN_ZOOM) {
+            setIsDraggingPan(true);
+            event.currentTarget.setPointerCapture?.(event.pointerId);
         }
     };
 
-    const handleImageTouchStart = (event) => {
-        didSwipe.current = false;
-        touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+    const handleLightboxPointerMove = (event) => {
+        if (!dragStartRef.current) return;
+        const dx = event.clientX - dragStartRef.current.x;
+        const dy = event.clientY - dragStartRef.current.y;
+
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+            didDragRef.current = true;
+        }
+
+        if (zoomScale > MIN_ZOOM) {
+            setPanOffset(
+                clampPan(
+                    dragStartRef.current.panX + dx,
+                    dragStartRef.current.panY + dy,
+                    zoomScale,
+                ),
+            );
+        }
     };
 
-    const handleImageTouchEnd = (event) => {
-        if (touchStartX.current === null) return;
+    const handleLightboxPointerUp = (event) => {
+        if (!dragStartRef.current) return;
+        const dx = event.clientX - dragStartRef.current.x;
+        dragStartRef.current = null;
+        setIsDraggingPan(false);
 
-        const touchEndX = event.changedTouches[0]?.clientX;
-        const swipeDistance = touchEndX - touchStartX.current;
-        touchStartX.current = null;
-
-        if (Number.isFinite(swipeDistance) && Math.abs(swipeDistance) >= 40) {
-            didSwipe.current = true;
-            changeImage(swipeDistance < 0 ? 1 : -1);
+        if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
         }
+
+        if (zoomScale === MIN_ZOOM && Math.abs(dx) >= 40 && galleryImages.length > 1) {
+            didDragRef.current = true;
+            changeImage(dx < 0 ? 1 : -1);
+        }
+    };
+
+    const handleLightboxPointerCancel = () => {
+        dragStartRef.current = null;
+        setIsDraggingPan(false);
+    };
+
+    const handleLightboxImageClick = () => {
+        if (didDragRef.current) {
+            didDragRef.current = false;
+            return;
+        }
+        if (zoomScale > MIN_ZOOM) {
+            resetZoom();
+        } else {
+            setZoom(2);
+        }
+    };
+
+    const closeGallery = () => {
+        setIsGalleryOpen(false);
+        setSelectedImageIndex(0);
+        resetZoom();
+    };
+
+    const openGallery = () => {
+        if (galleryImages.length === 0) return;
+        setSelectedImageIndex(0);
+        resetZoom();
+        setIsGalleryOpen(true);
     };
 
     useEffect(() => {
         if (!isGalleryOpen) return;
 
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
         const handleKeyDown = (event) => {
             if (event.key === "Escape") {
-                setIsGalleryOpen(false);
-            } else if (event.key === "ArrowLeft") {
+                closeGallery();
+            } else if (event.key === "ArrowLeft" && galleryImages.length > 1) {
                 event.preventDefault();
+                resetZoom();
                 setSelectedImageIndex(
                     (currentIndex) =>
-                        (currentIndex - 1 + productImages.length) % productImages.length,
+                        (currentIndex - 1 + galleryImages.length) % galleryImages.length,
                 );
-            } else if (event.key === "ArrowRight") {
+            } else if (event.key === "ArrowRight" && galleryImages.length > 1) {
                 event.preventDefault();
+                resetZoom();
                 setSelectedImageIndex(
-                    (currentIndex) => (currentIndex + 1) % productImages.length,
+                    (currentIndex) => (currentIndex + 1) % galleryImages.length,
                 );
+            } else if (event.key === "+" || event.key === "=") {
+                event.preventDefault();
+                applyZoomDelta(0.5);
+            } else if (event.key === "-") {
+                event.preventDefault();
+                applyZoomDelta(-0.5);
+            } else if (event.key === "0") {
+                event.preventDefault();
+                resetZoom();
             }
         };
 
+        const contentElement = lightboxContentRef.current;
+        const handleWheel = (event) => {
+            event.preventDefault();
+            const delta = event.deltaY < 0 ? 0.25 : -0.25;
+            applyZoomDelta(delta);
+        };
+
         window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [isGalleryOpen, productImages.length]);
+        contentElement?.addEventListener("wheel", handleWheel, { passive: false });
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener("keydown", handleKeyDown);
+            contentElement?.removeEventListener("wheel", handleWheel);
+        };
+    }, [isGalleryOpen, galleryImages.length]);
 
     if (isSoldOut) {
         return null;
@@ -114,33 +244,36 @@ export default function ProductCard({ product, onBook }) {
                             type="button"
                             className="product-image-open"
                             aria-label={`View ${product.title || "product"} image gallery`}
-                            onClick={() => {
-                                if (didSwipe.current) {
-                                    didSwipe.current = false;
-                                    return;
-                                }
-                                setIsGalleryOpen(true);
-                            }}
+                            onClick={openGallery}
                         >
-                            <Image
-                                src={productImages[selectedImageIndex]}
-                                width={400}
-                                height={400}
-                                alt={product.title?.replace(/&amp;/g, "&")}
-                                draggable={false}
-                                onPointerDown={handleImagePointerDown}
-                                onPointerUp={handleImagePointerUp}
-                                onPointerCancel={() => {
-                                    swipeStartX.current = null;
-                                }}
-                                onTouchStart={handleImageTouchStart}
-                                onTouchEnd={handleImageTouchEnd}
-                                onTouchCancel={() => {
-                                    touchStartX.current = null;
-                                }}
-                                style={{ objectFit: "contain", touchAction: "pan-y" }}
-                            />
+                            {productImages.length > 0 && (
+                                <>
+                                    <Image
+                                        src={productImages[0]}
+                                        width={400}
+                                        height={400}
+                                        alt={product.title?.replace(/&amp;/g, "&")}
+                                        draggable={false}
+                                        className={`product-image-primary ${
+                                            productImages.length > 1 ? "has-hover-image" : ""
+                                        }`}
+                                        style={{ objectFit: "contain" }}
+                                    />
+                                    {productImages.length > 1 && (
+                                        <Image
+                                            src={productImages[1]}
+                                            width={400}
+                                            height={400}
+                                            alt={`${product.title?.replace(/&amp;/g, "&") || "Product"} alternate view`}
+                                            draggable={false}
+                                            className="product-image-secondary"
+                                            style={{ objectFit: "contain" }}
+                                        />
+                                    )}
+                                </>
+                            )}
                         </button>
+                        {/* Slider functionality commented out - images show on zoom and second image on hover
                         {productImages.length > 1 && (
                             <div className="product-image-navigation">
                                 <button
@@ -165,7 +298,9 @@ export default function ProductCard({ product, onBook }) {
                                 </button>
                             </div>
                         )}
+                        */}
                     </div>
+                    {/* Slider thumbnails commented out - images show in zoom gallery
                     {productImages.length > 1 && (
                         <div className="product-image-thumbnails" aria-label="Product images">
                             {productImages.map((image, index) => (
@@ -190,6 +325,7 @@ export default function ProductCard({ product, onBook }) {
                             ))}
                         </div>
                     )}
+                    */}
                     <h6> {product.title?.replace(/&amp;/g, "&")}</h6>
                     <p className="mut">
                         H/S: {product.hsSize} | Base: {product.baseSize}
@@ -273,23 +409,58 @@ export default function ProductCard({ product, onBook }) {
                         role="dialog"
                         aria-modal="true"
                         aria-label={`${product.title || "Product"} image gallery`}
-                        onClick={() => setIsGalleryOpen(false)}
+                        onClick={closeGallery}
                     >
                         <div
+                            ref={lightboxContentRef}
                             className="product-gallery-lightbox-content"
                             onClick={(event) => event.stopPropagation()}
                         >
+                            <div className="product-gallery-toolbar">
+                                {galleryImages.length > 1 && (
+                                    <span className="product-gallery-counter">
+                                        {selectedImageIndex + 1} / {galleryImages.length}
+                                    </span>
+                                )}
+                                <button
+                                    type="button"
+                                    className="product-gallery-zoom-btn"
+                                    aria-label="Zoom out"
+                                    disabled={zoomScale <= MIN_ZOOM}
+                                    onClick={() => applyZoomDelta(-0.5)}
+                                >
+                                    -
+                                </button>
+                                <button
+                                    type="button"
+                                    className="product-gallery-zoom-level"
+                                    aria-label="Reset zoom"
+                                    disabled={zoomScale <= MIN_ZOOM}
+                                    onClick={resetZoom}
+                                >
+                                    {Math.round(zoomScale * 100)}%
+                                </button>
+                                <button
+                                    type="button"
+                                    className="product-gallery-zoom-btn"
+                                    aria-label="Zoom in"
+                                    disabled={zoomScale >= MAX_ZOOM}
+                                    onClick={() => applyZoomDelta(0.5)}
+                                >
+                                    +
+                                </button>
+                            </div>
                             <button
                                 type="button"
                                 className="product-gallery-close"
                                 aria-label="Close image gallery"
-                                onClick={() => setIsGalleryOpen(false)}
+                                onClick={closeGallery}
                             >
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="m18 6-12 12M6 6l12 12" />
                                 </svg>
                             </button>
-                            {productImages.length > 1 && (
+                            {galleryImages.length > 1 && (
                                 <button
                                     type="button"
                                     className="product-image-arrow product-gallery-lightbox-arrow is-previous"
@@ -301,25 +472,38 @@ export default function ProductCard({ product, onBook }) {
                                     </svg>
                                 </button>
                             )}
-                            <Image
-                                src={productImages[selectedImageIndex]}
-                                width={500}
-                                height={500}
-                                alt={product.title?.replace(/&amp;/g, "&")}
-                                draggable={false}
-                                onPointerDown={handleImagePointerDown}
-                                onPointerUp={handleImagePointerUp}
-                                onPointerCancel={() => {
-                                    swipeStartX.current = null;
+                            <div
+                                className="product-gallery-lightbox-stage"
+                                onPointerDown={handleLightboxPointerDown}
+                                onPointerMove={handleLightboxPointerMove}
+                                onPointerUp={handleLightboxPointerUp}
+                                onPointerCancel={handleLightboxPointerCancel}
+                                onClick={handleLightboxImageClick}
+                                style={{
+                                    touchAction: zoomScale > MIN_ZOOM ? "none" : "pan-y",
+                                    cursor:
+                                        zoomScale > MIN_ZOOM
+                                            ? isDraggingPan
+                                                ? "grabbing"
+                                                : "grab"
+                                            : "zoom-in",
                                 }}
-                                onTouchStart={handleImageTouchStart}
-                                onTouchEnd={handleImageTouchEnd}
-                                onTouchCancel={() => {
-                                    touchStartX.current = null;
-                                }}
-                                className="product-gallery-lightbox-image"
-                            />
-                            {productImages.length > 1 && (
+                            >
+                                <Image
+                                    src={galleryImages[selectedImageIndex]}
+                                    width={1600}
+                                    height={1600}
+                                    unoptimized
+                                    alt={product.title?.replace(/&amp;/g, "&")}
+                                    draggable={false}
+                                    className="product-gallery-lightbox-image"
+                                    style={{
+                                        transform: `translate3d(${panOffset.x}px, ${panOffset.y}px, 0) scale(${zoomScale})`,
+                                        transition: isDraggingPan ? "none" : "transform 0.18s ease-out",
+                                    }}
+                                />
+                            </div>
+                            {galleryImages.length > 1 && (
                                 <button
                                     type="button"
                                     className="product-image-arrow product-gallery-lightbox-arrow is-next"
@@ -331,9 +515,9 @@ export default function ProductCard({ product, onBook }) {
                                     </svg>
                                 </button>
                             )}
-                            {productImages.length > 1 && (
+                            {galleryImages.length > 1 && (
                                 <div className="product-gallery-lightbox-thumbnails">
-                                    {productImages.map((image, index) => (
+                                    {galleryImages.map((image, index) => (
                                         <button
                                             key={`${image}-${index}`}
                                             type="button"
@@ -342,7 +526,7 @@ export default function ProductCard({ product, onBook }) {
                                             }`}
                                             aria-label={`View image ${index + 1}`}
                                             aria-pressed={selectedImageIndex === index}
-                                            onClick={() => setSelectedImageIndex(index)}
+                                            onClick={() => selectGalleryImage(index)}
                                         >
                                             <Image
                                                 src={image}
@@ -391,12 +575,37 @@ export default function ProductCard({ product, onBook }) {
               height: 100%;
             }
             .product-image-open {
+              position: relative;
               display: block;
               width: 100%;
               padding: 0;
               border: 0;
+              overflow: hidden;
               background: transparent;
               cursor: zoom-in;
+            }
+            .card-pick .product-image-primary {
+              display: block;
+              width: 100%;
+              height: auto;
+              transition: opacity 0.3s ease;
+            }
+            .card-pick .product-image-secondary {
+              position: absolute;
+              inset: 0;
+              width: 100%;
+              height: 100%;
+              opacity: 0;
+              pointer-events: none;
+              transition: opacity 0.3s ease;
+            }
+            .product-image-open:hover .product-image-primary.has-hover-image,
+            .product-image-open:focus-visible .product-image-primary.has-hover-image {
+              opacity: 0;
+            }
+            .product-image-open:hover .product-image-secondary,
+            .product-image-open:focus-visible .product-image-secondary {
+              opacity: 1;
             }
             .product-image-open:focus-visible {
               outline: 2px solid #ff8c3a;
@@ -487,24 +696,82 @@ export default function ProductCard({ product, onBook }) {
               display: flex;
               width: 100%;
               height: 100%;
+              padding-top: 56px;
+              padding-bottom: 84px;
               align-items: center;
               justify-content: center;
             }
+            .product-gallery-toolbar {
+              position: absolute;
+              top: 8px;
+              left: 8px;
+              z-index: 3;
+              display: flex;
+              align-items: center;
+              gap: 6px;
+              padding: 4px 8px;
+              border: 1px solid rgba(255, 255, 255, 0.28);
+              border-radius: 999px;
+              background: rgba(0, 0, 0, 0.55);
+              color: #fff;
+              backdrop-filter: blur(6px);
+            }
+            .product-gallery-counter {
+              padding: 0 6px;
+              font-size: 13px;
+              font-weight: 600;
+              color: rgba(255, 255, 255, 0.9);
+            }
+            .product-gallery-zoom-btn,
+            .product-gallery-zoom-level {
+              display: grid;
+              min-width: 32px;
+              height: 32px;
+              place-items: center;
+              padding: 0 8px;
+              border: 0;
+              border-radius: 999px;
+              background: rgba(255, 255, 255, 0.14);
+              color: #fff;
+              font-size: 14px;
+              font-weight: 600;
+              cursor: pointer;
+              transition: background-color 0.2s ease, opacity 0.2s ease;
+            }
+            .product-gallery-zoom-btn:hover:not(:disabled),
+            .product-gallery-zoom-level:hover:not(:disabled) {
+              background: #ff8c3a;
+            }
+            .product-gallery-zoom-btn:disabled,
+            .product-gallery-zoom-level:disabled {
+              opacity: 0.45;
+              cursor: default;
+            }
+            .product-gallery-lightbox-stage {
+              display: flex;
+              width: 100%;
+              height: 100%;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              user-select: none;
+            }
             .product-gallery-lightbox-image {
               display: block;
-              width: 500px;
-              height: 500px;
-              max-width: 90vw;
-              max-height: 80vh;
-              margin-bottom: 24px;
+              width: auto;
+              height: auto;
+              max-width: min(85vw, 900px);
+              max-height: calc(100vh - 180px);
               object-fit: contain;
-              touch-action: pan-y;
+              transform-origin: center center;
+              will-change: transform;
+              pointer-events: none;
             }
             .product-gallery-close {
               position: absolute;
               top: 8px;
               right: 8px;
-              z-index: 2;
+              z-index: 3;
               display: grid;
               width: 44px;
               height: 44px;
@@ -526,7 +793,7 @@ export default function ProductCard({ product, onBook }) {
             }
             .product-gallery-lightbox-arrow {
               position: absolute;
-              z-index: 1;
+              z-index: 3;
             }
             .product-gallery-lightbox-arrow.is-previous {
               left: 12px;
@@ -539,6 +806,7 @@ export default function ProductCard({ product, onBook }) {
               right: 0;
               bottom: 8px;
               left: 0;
+              z-index: 3;
               display: flex;
               justify-content: center;
               gap: 8px;
